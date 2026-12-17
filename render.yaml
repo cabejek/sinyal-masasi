@@ -3,7 +3,7 @@ services:
     name: sinyal-masasi
     runtime: docker
     plan: free
-    healthCheckPath: /
+    healthCheckPath: /healthz
     envVars:
       - key: APP_PASSWORD
         sync: false

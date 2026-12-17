@@ -1,7 +1,9 @@
 // APP_PASSWORD tanımlıysa tüm istekler için tarayıcı şifre penceresi ister (kullanıcı adı: herhangi biri).
-import { defineEventHandler, getRequestHeader, setResponseHeader, setResponseStatus } from 'nitro/h3';
+import { defineEventHandler, getRequestHeader, getRequestURL, setResponseHeader, setResponseStatus } from 'nitro/h3';
 
 export default defineEventHandler((event) => {
+  // Render sağlık kontrolü şifresiz çalışmalı.
+  if (getRequestURL(event).pathname === '/healthz') return 'ok';
   const password = process.env.APP_PASSWORD;
   if (!password) return;
   const header = getRequestHeader(event, 'authorization') ?? '';

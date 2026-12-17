@@ -1,0 +1,21 @@
+Sinyal Masası v4 - geliştirme ve kontrol raporu
+
+Başarılı:
+- node --experimental-strip-types --test src/lib/signals.test.ts
+- 32 test geçti, 0 başarısız.
+- Gemini API sunucu tarafı entegrasyonu eklendi; anahtar istemci koduna yazılmadı.
+- BIST 30 sembol listesi 30 elemana tamamlandı; TRMET eklendi.
+- Sunucu önbelleğine 40 anahtarlık üst sınır ve en eski kayıt temizliği eklendi.
+
+Bu paketleme oturumunda tamamlanamayan doğrulamalar:
+- npm install 120 saniyelik denemede zaman aşımına uğradı; bağımlılıklar kurulamadı. Bu nedenle tsc --noEmit yalnızca eksik @types/node ve vite/client tipleri nedeniyle durdu.
+- Bu nedenle tam typecheck, Vite production build, tarayıcı testi ve gerçek Gemini API entegrasyon testi çalıştırılamadı.
+- Gerçek Yahoo Finance erişimi, GDELT ve Gemini API bağlantısı canlı olarak doğrulanmadı; geçerli GEMINI_API_KEY gerektirir.
+
+Bilinen sınırlamalar:
+- Yahoo Finance resmî BIST veri dağıtıcısı değildir; canlılık/gecikme garantisi yoktur.
+- Gemini özelliği GEMINI_API_KEY olmadan çalışmaz; API entegrasyonu henüz canlı anahtarla doğrulanmadı.
+- Fiyat alarmları uygulama açıkken yeni veri taraması geldiğinde kontrol edilir.
+- Haber sonuçları üçüncü taraf başlıklarıdır; haber içeriği ve etkisi kullanıcı tarafından doğrulanmalıdır.
+
+Bu rapor sıfır hata garantisi değildir. Kurulumdan sonra npm run typecheck ve npm run build başarıyla tamamlanmalıdır.

@@ -1,0 +1,25 @@
+SİNYAL MASASI v4
+
+Kurulum:
+1) Node.js 20.19+ veya 22.12+ kur.
+2) Proje klasöründe: npm install
+3) Gemini için .env.example dosyasını .env.local olarak kopyala ve GEMINI_API_KEY ekle.
+4) npm run dev
+
+Kontroller:
+- npm test
+- npm run typecheck
+- npm run build
+
+ÖNEMLİ VERİ NOTU:
+Fiyatlar Yahoo Finance Chart kaynağından gelir. Bu, Borsa İstanbul'un resmî veya garantili gerçek zamanlı veri akışı değildir. Lisanslı gecikmesiz canlı BIST verisi için yetkili sağlayıcı API'si gerekir.
+
+Gemini anahtarını frontend'e veya Git deposuna koyma. .env.local dosyası gitignore içindedir.
+
+Bu araç eğitim/izleme amaçlıdır; emir iletmez ve yatırım tavsiyesi değildir.
+
+
+GEMINI API NOTU:
+- Google AI Studio anahtarını .env.local dosyasındaki GEMINI_API_KEY alanına ekle.
+- Anahtar sadece sunucu tarafında okunur; kaynak koduna yazılmaz ve Git deposuna eklenmez.
+- Gemini bağlantısı, anahtar tanımlanmadan çalışmaz.
